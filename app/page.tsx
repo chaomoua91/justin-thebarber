@@ -24,6 +24,34 @@ export default function Home() {
           </div>
         </section>
         <Portfolio />
+        <section id="reviews" className="panel" aria-labelledby="reviews-title">
+          <div>
+            <p className="label">Client reviews</p>
+            <h2 id="reviews-title">How’s the cut?</h2>
+            <p>
+              Been in my chair? Tell me what you liked or what you’d want
+              different next time.
+            </p>
+            <a className="pill" href={message}>
+              Send a review ↗
+            </a>
+          </div>
+          <a
+            className="portrait review-post"
+            href="/ant-yang-review.png"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Image
+              src="/ant-yang-review.png"
+              alt="Ant Yang’s post, labeled AI content, with his mirror selfie and review: Shoutout to Justin Moua for a haircut. Definitely looking slimmer with it. Hit him up! Results may vary(only to the body)."
+              width={591}
+              height={936}
+              unoptimized
+            />
+            <span>View full size ↗</span>
+          </a>
+        </section>
         <section id="about" className="panel">
           <div className="portrait">
             <Image

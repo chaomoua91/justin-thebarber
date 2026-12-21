@@ -2,9 +2,9 @@
   box-sizing: border-box;
 }
 :root {
-  --ink: #112e30;
-  --paper: #f5f6f3;
-  --mint: #a8edbb;
+  --ink: #171717;
+  --paper: #f7f7f7;
+  --silver: #dedede;
   --edge: clamp(16px, 2vw, 42px);
   --ease: cubic-bezier(0.2, 0.78, 0.19, 1);
 }
@@ -37,7 +37,7 @@ button {
   border: 0;
 }
 :focus-visible {
-  outline: 3px solid #369c67;
+  outline: 3px solid #858585;
   outline-offset: 4px;
 }
 header,
@@ -90,7 +90,7 @@ header nav,
   position: absolute;
   left: 50%;
   translate: -50% 0;
-  background: #e5e9e6;
+  background: #e9e9e9;
   padding: 5px;
 }
 .wide a,
@@ -164,7 +164,7 @@ header nav,
   padding: 14px;
   width: min(320px, 90vw);
   border-radius: 28px;
-  box-shadow: 0 12px 36px #112e3022;
+  box-shadow: 0 12px 36px #17171722;
 }
 .dropdown a {
   padding: 14px;
@@ -173,7 +173,7 @@ header nav,
 .backdrop {
   position: fixed;
   inset: 0;
-  background: #112e3030;
+  background: #17171730;
 }
 .dock {
   position: fixed;
@@ -182,7 +182,7 @@ header nav,
   bottom: 20px;
   transform: translate(-50%, 160%);
   padding: 6px;
-  box-shadow: 0 6px 24px #112e3022;
+  box-shadow: 0 6px 24px #17171722;
   font-size: 15px;
 }
 .dock.visible {
@@ -196,7 +196,7 @@ header nav,
   top: -5px;
   height: 3px;
   border-radius: 4px;
-  background: #49bd79;
+  background: #888888;
   transform: scaleX(var(--progress));
   transform-origin: left;
 }
@@ -253,7 +253,7 @@ h1 span {
   translate: -50% 0;
   background: white;
   padding: 8px;
-  box-shadow: 0 8px 40px #112e3025;
+  box-shadow: 0 8px 40px #17171725;
   gap: 5px;
   white-space: nowrap;
 }
@@ -271,11 +271,12 @@ h1 span {
   padding-left: 12px;
 }
 .step {
-  background: #eff2ee;
+  background: #eeeeee;
   font-size: 22px;
 }
 .motion {
-  background: var(--mint);
+  color: white;
+  background: var(--ink);
 }
 .panel {
   margin: var(--edge);
@@ -287,8 +288,34 @@ h1 span {
   gap: 6vw;
   overflow: hidden;
 }
+#reviews {
+  background: #eaeaea;
+}
+.review-post {
+  aspect-ratio: auto;
+  height: auto;
+  text-align: center;
+  width: min(100%, 420px);
+}
+#reviews .review-post img {
+  display: block;
+  height: auto;
+  border-radius: 0;
+  box-shadow: 0 16px 44px #00000018;
+}
+.review-post span {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 15px;
+  font-weight: 800;
+}
 #change {
-  background: #f6db74;
+  background: #303030;
+  color: white;
+}
+#change .pill:not(:hover), .divider span {
+  background: white;
+  color: var(--ink);
 }
 .panel p:not(.label),
 #contact p {
@@ -310,7 +337,7 @@ h1 span {
 .compare {
   border-radius: 2.4vw;
   overflow: hidden;
-  background: #152f32;
+  background: #202020;
 }
 .compare img {
   object-fit: cover;
@@ -364,7 +391,7 @@ h1 span {
   height: auto;
   right: -10%;
   bottom: 9%;
-  background: var(--mint);
+  background: white;
   padding: 5%;
   border-radius: 50%;
   rotate: 12deg;
@@ -374,7 +401,7 @@ h1 span {
   justify-items: center;
   text-align: center;
   padding: 11vw 6vw;
-  background: var(--mint);
+  background: var(--silver);
   border-radius: 3vw;
   margin: var(--edge);
 }
@@ -390,7 +417,7 @@ dialog {
   max-height: 98dvh;
 }
 dialog::backdrop {
-  background: #11110ff5;
+  background: #111111f5;
 }
 html:has(dialog[open]) {
   overflow: hidden;
@@ -505,12 +532,12 @@ video {
   }
   .dock {
     bottom: max(12px, env(safe-area-inset-bottom));
-    width: min(94%, 410px);
+    width: min(97%, 460px);
     justify-content: space-between;
     font-size: clamp(12px, 3.4vw, 15px);
   }
   .dock a {
-    padding: 12px 2.4vw;
+    padding: 12px 1.3vw;
   }
   .panel {
     grid-template-columns: 1fr;
@@ -665,12 +692,12 @@ video {
   .step:hover,
   .more-cuts:hover {
     background: white;
-    box-shadow: 0 2px 14px #112e3012;
+    box-shadow: 0 2px 14px #17171712;
   }
   .pill:hover,
   .menu:hover,
   .motion:hover {
-    background: #306954;
+    background: #494949;
     color: white;
     transform: translateY(-2px);
   }
@@ -683,4 +710,23 @@ video {
   .strip button[aria-hidden="true"] {
     display: none;
   }
+}
+
+#reviews {
+  scroll-margin-top: 60px;
+}
+#reviews .review-post {
+  width: min(100%, 420px, 46vh);
+}
+@media (max-width: 700px) {
+  #reviews .review-post {
+    width: 100%;
+  }
+  #reviews {
+    padding-bottom: 100px;
+  }
+}
+
+.dock, .compact .tools .pill, .menu {
+  box-shadow: 0 0 0 1px #ffffff40, 0 6px 24px #00000018;
 }

@@ -5,6 +5,7 @@ import { useEffect, useState, useRef } from "react";
 const sections = [
   ["work", "Cuts"],
   ["change", "Before & after"],
+  ["reviews", "Reviews"],
   ["about", "About"],
   ["contact", "Contact"],
 ];
@@ -29,7 +30,7 @@ export default function Navigation() {
       const start = points[0];
       const ratio = Math.max(
         0,
-        Math.min(1, (line - start) / (points[3] - start)),
+        Math.min(1, (line - start) / (points[points.length - 1] - start)),
       );
       progress.current?.style.setProperty("--progress", String(ratio));
     }

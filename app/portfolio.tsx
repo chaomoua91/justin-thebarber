@@ -92,7 +92,7 @@ export default function Portfolio() {
         !rail.matches(":has(:focus-visible)")
       ) {
         // Retain subpixel travel on browsers that round scrollLeft.
-        fraction += elapsed * (rail.clientWidth < 701 ? 0.026 : 0.045);
+        fraction += elapsed * (rail.clientWidth < 701 ? 0.039 : 0.045);
         const distance = Math.floor(fraction);
         fraction -= distance;
         const period = rail.scrollWidth / 2;
