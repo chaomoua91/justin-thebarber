@@ -1,17 +1,16 @@
-# Mouacutz · Moving portfolio
+# Mouacutz · Moving wall
 
-Justin cuts hair in Sun Prairie, Wisconsin. The brief keeps his approved Scissor Spirals mark, twelve cuts, silent three-second edit and monochrome portrait. The new reference is [Slate](https://slateteams.com/). Its moving media cards, compact navigation, scroll indicator and expanding color panels informed the layout.
+Justin cuts hair in Sun Prairie, Wisconsin. This version keeps his Scissor Spirals mark, twelve cuts, before-and-after pair, monochrome portrait and Ant Yang's review. The "AI content" label on that review is an intentional joke. The look comes from Chao's third portfolio concept: a tilted, moving wall of haircuts on black with very large type.
 
 | Moment | Intent | Interaction |
 | --- | --- | --- |
-| Arrival | Locate Justin quickly | Left-aligned headline rises in two beats above direct actions |
-| Browse | Find a cut | The photo nearest the middle grows as its neighbors recede. Pause, swipe, step or open the gallery |
-| Compare | See how much length changed | A yellow panel opens around two frames from the same reel. Scroll moves the seam until the visitor takes control |
-| Meet | Recognize the person behind the work | The monochrome portrait settles into dark teal with the scissors stamp |
-| Contact | Know what to send | Mint panel with a direct Instagram invitation |
+| Opening | Show the work and say where Justin is | A tilted photo wall drifts, then straightens and fills the screen on scroll |
+| Pick a cut | Find a look to ask for | Pressing a name opens its photo from that spot |
+| Before and after | See how much length changed | Scrolling moves the seam until the visitor drags it or presses a word |
+| Review | Hear from a client | The post settles into its tilt |
+| Justin | Recognize the person behind the work | The portrait fades into the page |
+| Contact | Know what to send | Yellow from Justin's cape opens in a circle |
 
-The gallery leads because the customer chooses a look. A poster, split stage or editorial chapters would delay that choice. A continuous world, single film or rapid cut sequence would limit comparison. A live surface would imply more controls than this portfolio needs.
+Reduced motion shows a still wall, a centered comparison and no pinned scrolling. Browsers without scroll-driven animation get the same layout without the scroll effects. The wall has a pause button.
 
-Phone layouts start on the second image with space for adjacent cuts. The compact menu and bottom links keep destinations accessible. Reduced motion leaves the comparison centered, disables automatic movement and retains manual controls. The first desktop review put the controls too low and mobile opened between cuts. Both positions were adjusted.
-
-Pricing and booking policies are unconfirmed. Review client permissions and contact copy before publishing. No home address is included.
+The cut names in `app/cuts.ts` describe the photos. Justin should confirm them. Pricing and booking policies are unconfirmed. No home address is included.
