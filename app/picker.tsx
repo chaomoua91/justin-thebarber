@@ -17,20 +17,29 @@ export default function Picker() {
     y: 0,
   });
   const [near, setNear] = useState(false);
+  const [warm, setWarm] = useState<number | null>(null);
+  const [loaded, setLoaded] = useState<ReadonlySet<number>>(new Set());
   const [open, setOpen] = useState(false);
   const cut = cuts[choice.now];
 
-  // The other photos wait until someone reaches the list.
+  // Photos load as they are needed, starting just before the list appears.
   useEffect(() => {
     if (!section.current) return;
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      setNear(true);
-      observer.disconnect();
-    });
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setNear(true);
+        observer.disconnect();
+      },
+      { rootMargin: "50% 0px" },
+    );
     observer.observe(section.current);
     return () => observer.disconnect();
   }, []);
+
+  // The photo on screen stays there until its replacement has arrived.
+  const previous = (c: Choice) => (loaded.has(c.now) ? c.now : c.before);
+  const markLoaded = (i: number) => setLoaded((done) => new Set(done).add(i));
 
   function pick(now: number, target: HTMLElement, x: number, y: number) {
     if (now === choice.now || !section.current) return;
@@ -39,7 +48,7 @@ export default function Picker() {
     // Keyboard clicks report 0,0, so open from the name itself.
     setChoice({
       now,
-      before: choice.now,
+      before: previous(choice),
       x: (x || name.left + name.width / 2) - area.left,
       y: (y || name.top + name.height / 2) - area.top,
     });
@@ -48,12 +57,15 @@ export default function Picker() {
     setChoice((c) => ({
       ...c,
       now: (c.now + direction + cuts.length) % cuts.length,
-      before: null,
+      before: previous(c),
     }));
   }
   function layer(i: number) {
-    if (i === choice.now) return choice.before === null ? "on" : "on open";
-    return i === choice.before ? "was" : "";
+    const ready = loaded.has(choice.now);
+    if (i === choice.now && ready)
+      return choice.before === null ? "on" : "on open";
+    if (i === choice.before) return ready ? "was" : "on";
+    return "";
   }
 
   return (
@@ -70,7 +82,8 @@ export default function Picker() {
     >
       {cuts.map(
         ({ file, alt }, i) =>
-          (near || i === choice.now) && (
+          near &&
+          [choice.now, choice.before, warm].includes(i) && (
             <div
               className={`look ${layer(i)}`}
               key={file}
@@ -80,7 +93,10 @@ export default function Picker() {
                 src={photo(file)}
                 alt={alt}
                 fill
-                sizes="(max-width: 820px) 100vw, 60vw"
+                sizes="(max-width: 820px) 66vw, 60vw"
+                loading="eager"
+                onLoad={() => markLoaded(i)}
+                onError={() => markLoaded(i)}
               />
             </div>
           ),
@@ -92,6 +108,8 @@ export default function Picker() {
             <button
               key={file}
               aria-pressed={i === choice.now}
+              onPointerEnter={() => setWarm(i)}
+              onFocus={() => setWarm(i)}
               onClick={(e) => pick(i, e.currentTarget, e.clientX, e.clientY)}
             >
               {name}

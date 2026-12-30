@@ -12,25 +12,41 @@ const COLUMNS = [
 ];
 // Three copies keep the column covering the screen while one scrolls away.
 const COPIES = [0, 1, 2];
-const SIZES = "(max-width: 820px) 44vw, 33vw";
+const QUALITY = 60;
+const SIZES = "(max-width: 820px) 42vw, 33vw";
 
 function Tile({ file, eager }: { file: string; eager: boolean }) {
   const loading = eager ? "eager" : "lazy";
   if (file !== CHANGE)
     return (
       <div className="tile">
-        <Image src={photo(file)} alt="" fill sizes={SIZES} loading={loading} />
+        <Image
+          src={photo(file)}
+          alt=""
+          fill
+          sizes={SIZES}
+          quality={QUALITY}
+          loading={loading}
+        />
       </div>
     );
   return (
     <div className="tile tall">
-      <Image src="/after.jpg" alt="" fill sizes={SIZES} loading={loading} />
+      <Image
+        src="/after.jpg"
+        alt=""
+        fill
+        sizes={SIZES}
+        quality={QUALITY}
+        loading={loading}
+      />
       <Image
         className="flip"
         src="/before.jpg"
         alt=""
         fill
         sizes={SIZES}
+        quality={QUALITY}
         loading={loading}
       />
     </div>

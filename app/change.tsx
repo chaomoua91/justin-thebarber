@@ -5,6 +5,8 @@ import { useEffect, useRef, useState } from "react";
 import Viewer from "./viewer";
 
 const HALF = 50;
+// How far a finger moves sideways before it counts as a drag, in pixels.
+const SLOP = 8;
 const SIZES = "(max-width: 820px) 80vw, 50vh";
 
 const clamp = (value: number) => Math.min(100, Math.max(0, value));
@@ -12,6 +14,7 @@ const clamp = (value: number) => Math.min(100, Math.max(0, value));
 export default function Change() {
   const section = useRef<HTMLElement>(null);
   const manual = useRef(false);
+  const start = useRef<{ x: number; y: number } | null>(null);
   const [before, setBefore] = useState(100);
   const [glide, setGlide] = useState(false);
   const [open, setOpen] = useState(false);
@@ -24,7 +27,11 @@ export default function Change() {
       if (reduced.matches) return setBefore(HALF);
       const box = section.current.getBoundingClientRect();
       const travel = box.height - window.innerHeight;
-      const done = travel > 0 ? -box.top / travel : 0;
+      // Too short to pin: follow the photo up the screen instead.
+      const done =
+        travel > 0
+          ? -box.top / travel
+          : 1 - (box.top + box.height / 2) / window.innerHeight;
       // Hold each photo for a moment before and after the seam moves.
       setBefore(Math.round(clamp(100 - (done - 0.15) * 160)));
     }
@@ -43,6 +50,18 @@ export default function Change() {
     manual.current = true;
     setGlide(smooth);
     setBefore(value);
+  }
+
+  // A plain range input jumps when a thumb scrolls past it, so the photo
+  // takes drags itself and the input serves keyboards and screen readers.
+  function drag(e: React.MouseEvent<HTMLDivElement>) {
+    const photo = e.currentTarget;
+    const box = photo.getBoundingClientRect();
+    const tilt = (parseFloat(getComputedStyle(photo).rotate) * Math.PI) / 180;
+    const x = e.clientX - (box.left + box.width / 2);
+    const y = e.clientY - (box.top + box.height / 2);
+    const along = x * Math.cos(tilt) + y * Math.sin(tilt);
+    set(Math.round(clamp((along / photo.offsetWidth) * 100 + HALF)), false);
   }
 
   return (
@@ -67,14 +86,40 @@ export default function Change() {
             Watch the video
           </button>
         </div>
-        <div className={glide ? "compare glide" : "compare"}>
-          <Image src="/after.jpg" fill sizes={SIZES} alt="Finished buzz cut" />
+        <div
+          className={glide ? "compare glide" : "compare"}
+          onPointerDown={(e) => {
+            e.currentTarget.setPointerCapture(e.pointerId);
+            const mouse = e.pointerType === "mouse";
+            start.current = mouse ? null : { x: e.clientX, y: e.clientY };
+            if (mouse) drag(e);
+          }}
+          onPointerMove={(e) => {
+            if (!e.currentTarget.hasPointerCapture(e.pointerId)) return;
+            if (start.current) {
+              const across = Math.abs(e.clientX - start.current.x);
+              const down = Math.abs(e.clientY - start.current.y);
+              if (across < SLOP || across < down) return;
+              start.current = null;
+            }
+            drag(e);
+          }}
+          onClick={drag}
+        >
+          <Image
+            src="/after.jpg"
+            fill
+            sizes={SIZES}
+            alt="Finished buzz cut"
+            draggable={false}
+          />
           <Image
             className="top"
             src="/before.jpg"
             fill
             sizes={SIZES}
             alt="Longer fringe before the cut"
+            draggable={false}
             style={{ clipPath: `inset(0 ${100 - before}% 0 0)` }}
           />
           <div

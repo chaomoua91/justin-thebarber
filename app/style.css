@@ -148,7 +148,7 @@ nav a {
 
 /* Opening: a tilted wall of cuts that straightens as you scroll */
 .opening {
-  height: 230svh;
+  height: 100svh;
   view-timeline: --opening block;
 }
 .stage {
@@ -166,6 +166,7 @@ nav a {
   display: grid;
   grid-template-columns: 1fr 1.25fr 1fr;
   gap: 1.5vw;
+  align-items: start;
   transform: translateX(23vw) rotate(var(--tilt)) scale(0.7);
 }
 .set {
@@ -387,6 +388,9 @@ h1 {
   border-radius: 8px;
   overflow: hidden;
   rotate: var(--tilt);
+  cursor: ew-resize;
+  touch-action: pan-y;
+  user-select: none;
 }
 .seam {
   position: absolute;
@@ -413,8 +417,7 @@ h1 {
   height: 100%;
   margin: 0;
   opacity: 0;
-  cursor: ew-resize;
-  touch-action: pan-y;
+  pointer-events: none;
 }
 .compare:has(:focus-visible) {
   outline: 4px solid var(--white);
@@ -763,6 +766,29 @@ video {
   }
 }
 
+/* Phones held sideways: too short to pin a full screen */
+@media (max-height: 500px) {
+  #change {
+    height: auto;
+  }
+  .hold {
+    position: relative;
+    height: auto;
+    min-height: 100svh;
+    padding-top: calc(var(--bar) + 20px);
+    padding-bottom: 40px;
+  }
+  h1 {
+    font-size: min(9.4vw, 14svh);
+  }
+  .giant {
+    font-size: min(15vw, 24svh);
+  }
+  .compare {
+    height: 300px;
+  }
+}
+
 @media (max-width: 440px) {
   header {
     gap: 12px;
@@ -792,6 +818,9 @@ video {
     scroll-behavior: smooth;
   }
   @supports (animation-timeline: view()) {
+    .opening {
+      height: 230svh;
+    }
     .wall {
       animation: straighten linear both;
       animation-timeline: --opening;

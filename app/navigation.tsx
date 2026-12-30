@@ -24,6 +24,7 @@ export default function Navigation() {
     const main = document.querySelector("main");
     const footer = document.querySelector("footer");
     root.classList.add("locked");
+    document.querySelector<HTMLAnchorElement>("#menu a")?.focus();
     main?.setAttribute("inert", "");
     footer?.setAttribute("inert", "");
     const wide = matchMedia("(min-width: 821px)");
