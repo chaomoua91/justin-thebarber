@@ -4,7 +4,7 @@ A responsive Next.js and TypeScript portfolio for Justin Moua in Sun Prairie, Wi
 
 Use Node 24 and npm. Run `npm ci`, then `npm run dev -- --hostname 127.0.0.1`. Open the local URL Next prints. Run `npm run lint`, `npm run typecheck` and `npm run build` before handoff.
 
-The App Router lives in `app/`. The original Vite artwork remains in `src/assets/` for reference. Local fonts come from Fontsource. No external services or credentials are needed for rendering.
+The App Router lives in `app/`. The original Vite artwork remains in `src/assets/` for reference. The Instrument Sans font and its license are in `app/fonts/`. No external services or credentials are needed for rendering.
 
 ## Before publication
 
